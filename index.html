@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Siddhi's Road to Nationals — Old Panvel → Assam 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="app-shell">
+      <div id="canvas-mount" class="canvas-mount" aria-label="Interactive 3D story of Siddhi's archery journey"></div>
+
+      <!-- Opening Cinematic Intro Card over live 3D golden-hour field -->
+      <section id="intro-overlay" class="intro-overlay" aria-labelledby="intro-heading">
+        <div class="intro-card">
+          <div class="intro-avatar-ring">
+            <img
+              src="./photos/medal.jpg"
+              alt="Siddhi holding her State Archery Gold Medal"
+              class="intro-avatar"
+              width="96"
+              height="96"
+            />
+          </div>
+          <p class="eyebrow">OLD PANVEL → MUMBAI → KOLKATA → ASSAM</p>
+          <h1 id="intro-heading" class="intro-title">Siddhi’s Road to Nationals</h1>
+          <p class="intro-subtitle">
+            Sit back and enjoy a full-screen 3D journey from evening practice and Old Panvel home
+            to the National Archery Arena in Assam.
+          </p>
+          <button id="btn-start-experience" type="button" class="btn btn-gold btn-lg">
+            Start Story 🏹
+          </button>
+        </div>
+      </section>
+
+      <!-- Minimal Floating Top Bar: Tiny Chapter Dots + Fullscreen / Pause / Sound -->
+      <header id="hud-top" class="hud-top is-hidden">
+        <nav class="chapter-dots" aria-label="Story chapters" id="chapter-stepper"></nav>
+        <div class="hud-utilities">
+          <button id="btn-pause" type="button" class="icon-btn is-hidden" title="Pause or play" aria-label="Pause">
+            ⏸
+          </button>
+          <button id="btn-fullscreen" type="button" class="icon-btn" title="Fullscreen" aria-label="Toggle fullscreen">
+            ⛶
+          </button>
+          <button id="btn-mute" type="button" class="icon-btn" title="Toggle sound" aria-label="Mute sound">
+            🔊
+          </button>
+        </div>
+      </header>
+
+      <!-- Floating Score / Milestone Toast -->
+      <div id="score-toast" class="score-toast" role="status" aria-live="polite"></div>
+
+      <!-- Touch-Only Virtual Joystick (hidden on desktop so screen stays 100% clean) -->
+      <div id="joystick-zone" class="joystick-zone is-hidden" aria-label="Move Siddhi joystick">
+        <div class="joystick-base" id="joystick-base">
+          <div class="joystick-knob" id="joystick-knob"></div>
+        </div>
+      </div>
+
+      <!-- Minimal Full-Screen Cinema Footer: One Subtle Subtitle Line + One Single Chapter Button -->
+      <footer id="hud-bottom" class="cinema-footer is-hidden" aria-label="Subtitle and story action">
+        <p id="cinema-subtitle" class="cinema-subtitle"></p>
+        <div id="controls-dock" class="cinema-action"></div>
+      </footer>
+
+      <!-- Native Accessible Modal Dialog for Siddhi's Good-Luck Letter -->
+      <dialog id="letter-dialog" class="letter-dialog" closedby="any" aria-labelledby="letter-title">
+        <div class="letter-inner">
+          <p class="letter-badge" id="letter-badge"></p>
+          <h1 id="letter-title" class="letter-heading"></h1>
+
+          <div class="photo-strip" aria-label="Siddhi's archery memories and Olympic dream">
+            <figure class="polaroid polaroid-gold">
+              <img src="./photos/olympic-dream.jpg" alt="Siddhi on the Olympic Gold Medal podium dream portrait" width="240" height="280" />
+              <figcaption>★ Olympic Gold Dream</figcaption>
+            </figure>
+            <figure class="polaroid">
+              <img src="./photos/medal.jpg" alt="Siddhi holding her State Archery Gold Medal" width="240" height="280" />
+              <figcaption>State Gold Medalist</figcaption>
+            </figure>
+            <figure class="polaroid">
+              <img src="./photos/bullseye.jpg" alt="Siddhi smiling beside her gold bullseye arrow grouping" width="240" height="280" />
+              <figcaption>Pure Gold Grouping</figcaption>
+            </figure>
+            <figure class="polaroid">
+              <img src="./photos/sunset-aim.jpg" alt="Siddhi aiming her white compound bow at sunset" width="240" height="280" />
+              <figcaption>Eyes on Assam</figcaption>
+            </figure>
+          </div>
+
+          <div id="letter-body" class="letter-body"></div>
+          <blockquote id="letter-closing-quote" class="letter-closing-quote"></blockquote>
+          <p id="letter-signature" class="letter-signature"></p>
+
+          <form method="dialog" class="letter-actions">
+            <button type="submit" value="close" class="btn btn-gold" autofocus>
+              Back to Assam Arena 🏹
+            </button>
+          </form>
+        </div>
+      </dialog>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
