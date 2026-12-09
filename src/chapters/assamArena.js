@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { createArrowMesh, createSiddhiArcher } from '../models/siddhiArcher.js';
+import { createFriendSupporter } from '../models/friendSupporter.js';
 import {
   createArcheryTargetStand,
   createButterflyFlock,
@@ -252,6 +253,12 @@ export function createAssamArenaChapter(callbacks = {}) {
   siddhi.root.rotation.y = 0;
   group.add(siddhi.root);
 
+  // --- YOU — cheering her on right from the Assam stadium sideline! ---
+  const supporter = createFriendSupporter();
+  supporter.root.position.set(2.55, 0, -4.35);
+  supporter.root.rotation.y = -0.52;
+  group.add(supporter.root);
+
   const celebration = createCelebrationSystem();
   group.add(celebration.group);
 
@@ -396,6 +403,7 @@ export function createAssamArenaChapter(callbacks = {}) {
     soundEngine.playTargetHit(score);
 
     const isGold = score >= 9;
+    supporter.cheer(isGold ? 3.8 : 2.5, isGold ? 1 : null);
     if (isGold || shotsFired >= 3) {
       crowdCheerTimer = 4.2;
       siddhi.setMedalVisible(true);
@@ -436,6 +444,7 @@ export function createAssamArenaChapter(callbacks = {}) {
     crowdCheerTimer = 4.0;
     siddhi.setMedalVisible(true);
     siddhi.setMode('celebrate');
+    supporter.cheer(3.6, 3);
     soundEngine.playVictoryFanfare();
     celebration.burst(siddhi.root.position.clone().add(new THREE.Vector3(0, 2.8, 0)), 80);
     celebration.burst(new THREE.Vector3(0, 5.0, 8.2), 70);
@@ -538,6 +547,7 @@ export function createAssamArenaChapter(callbacks = {}) {
     if (mode === 'shoot') {
       siddhi.update(dt, elapsed, false);
     }
+    supporter.update(dt, elapsed);
 
     // Update flying competition arrows
     for (let i = flyingArrows.length - 1; i >= 0; i--) {

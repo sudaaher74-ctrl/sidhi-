@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { createArrowMesh, createSiddhiArcher } from '../models/siddhiArcher.js';
+import { createFriendSupporter } from '../models/friendSupporter.js';
 import {
   createArcheryTargetStand,
   createButterflyFlock,
@@ -210,6 +211,12 @@ export function createPracticeGroundChapter(callbacks = {}) {
   siddhi.root.rotation.y = 0; // facing +Z toward targets
   group.add(siddhi.root);
 
+  // YOU — cheering supporter friend on the sideline!
+  const supporter = createFriendSupporter();
+  supporter.root.position.set(-2.55, 0, -4.35);
+  supporter.root.rotation.y = 0.48;
+  group.add(supporter.root);
+
   // Mini celebration sparkles for practice bullseyes
   const celebration = createCelebrationSystem();
   group.add(celebration.group);
@@ -369,12 +376,14 @@ export function createPracticeGroundChapter(callbacks = {}) {
 
         practiceShotsTaken++;
         soundEngine.playTargetHit(10);
+        supporter.cheer(2.8);
         celebration.burst(new THREE.Vector3(fa.spreadX, 1.65, 7.1), 24);
         callbacks.onPracticeHit?.(practiceShotsTaken);
       }
     }
 
     siddhi.update(dt, elapsed, moving);
+    supporter.update(dt, elapsed);
     celebration.update(dt);
   }
 
