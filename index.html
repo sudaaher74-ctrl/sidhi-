@@ -74,24 +74,29 @@
       <!-- Native Accessible Modal Dialog for Siddhi's Good-Luck Letter -->
       <dialog id="letter-dialog" class="letter-dialog" closedby="any" aria-labelledby="letter-title">
         <div class="letter-inner">
+          <form method="dialog" class="letter-top-close">
+            <button type="submit" value="close" class="icon-btn letter-close-x" aria-label="Close letter" autofocus>
+              ✕
+            </button>
+          </form>
           <p class="letter-badge" id="letter-badge"></p>
           <h1 id="letter-title" class="letter-heading"></h1>
 
           <div class="photo-strip" aria-label="Siddhi's archery memories and Olympic dream">
             <figure class="polaroid polaroid-gold">
-              <img src="./photos/olympic-dream.jpg" alt="Siddhi on the Olympic Gold Medal podium dream portrait" width="240" height="280" />
+              <img class="img-dream" src="./photos/olympic-dream.jpg" alt="Siddhi on the Olympic Gold Medal podium dream portrait" width="240" height="280" />
               <figcaption>★ Olympic Gold Dream</figcaption>
             </figure>
             <figure class="polaroid">
-              <img src="./photos/medal.jpg" alt="Siddhi holding her State Archery Gold Medal" width="240" height="280" />
+              <img class="img-medal" src="./photos/medal.jpg" alt="Siddhi holding her State Archery Gold Medal" width="240" height="280" />
               <figcaption>State Gold Medalist</figcaption>
             </figure>
             <figure class="polaroid">
-              <img src="./photos/bullseye.jpg" alt="Siddhi smiling beside her gold bullseye arrow grouping" width="240" height="280" />
+              <img class="img-bullseye" src="./photos/bullseye.jpg" alt="Siddhi smiling beside her gold bullseye arrow grouping" width="240" height="280" />
               <figcaption>Pure Gold Grouping</figcaption>
             </figure>
             <figure class="polaroid">
-              <img src="./photos/sunset-aim.jpg" alt="Siddhi aiming her white compound bow at sunset" width="240" height="280" />
+              <img class="img-sunset" src="./photos/sunset-aim.jpg" alt="Siddhi aiming her white compound bow at sunset" width="240" height="280" />
               <figcaption>Eyes on Assam</figcaption>
             </figure>
           </div>
@@ -101,7 +106,7 @@
           <p id="letter-signature" class="letter-signature"></p>
 
           <form method="dialog" class="letter-actions">
-            <button type="submit" value="close" class="btn btn-gold" autofocus>
+            <button type="submit" value="close" class="btn btn-gold">
               Back to Assam Arena 🏹
             </button>
           </form>

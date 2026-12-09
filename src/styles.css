@@ -33,7 +33,6 @@ body {
   height: 100dvh;
   overflow: hidden;
   user-select: none;
-  touch-action: none;
 }
 
 .canvas-mount {
@@ -41,6 +40,7 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
+  touch-action: none;
 }
 
 .canvas-mount canvas {
@@ -397,15 +397,18 @@ body {
 
 /* --- NATIVE MODAL DIALOG (modern-web-guidance compliant) --- */
 dialog.letter-dialog {
-  width: min(720px, calc(100dvw - 2rem));
-  max-height: calc(100dvh - 2.4rem);
+  width: min(720px, calc(100dvw - 1.25rem));
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
   padding: 0;
   border: 1.5px solid rgb(245 190 65 / 0.55);
-  border-radius: 26px;
+  border-radius: 24px;
   background: linear-gradient(160deg, #102046, #0a142d);
   color: var(--text-primary);
   box-shadow: 0 32px 80px rgb(0 0 0 / 0.68);
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   opacity: 0;
   transition-property: opacity, transform, display, overlay;
   transition-duration: 0.3s;
@@ -462,12 +465,33 @@ dialog.letter-dialog::backdrop {
 }
 
 .letter-inner {
-  padding: clamp(1.35rem, 1rem + 2vw, 2.2rem);
+  position: relative;
+  padding: clamp(1.1rem, 0.85rem + 1.8vw, 2.1rem);
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+
+.letter-top-close {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: -1.4rem;
+  pointer-events: none;
+}
+
+.letter-close-x {
+  pointer-events: auto;
+  width: 34px;
+  height: 34px;
+  font-size: 0.9rem;
+  background: rgb(10 18 40 / 0.82);
 }
 
 .letter-badge {
-  margin: 0 0 0.4rem;
-  font-size: 0.76rem;
+  margin: 0 0 0.35rem;
+  padding-inline: 1.75rem;
+  font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   color: var(--gold-400);
@@ -475,9 +499,9 @@ dialog.letter-dialog::backdrop {
 }
 
 .letter-heading {
-  margin: 0 0 1.2rem;
+  margin: 0 0 1.1rem;
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 1.15rem + 1.6vw, 2.25rem);
+  font-size: clamp(1.38rem, 1.1rem + 1.5vw, 2.2rem);
   text-align: center;
   color: #fffbeb;
 }
@@ -486,12 +510,12 @@ dialog.letter-dialog::backdrop {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.65rem;
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.25rem;
 }
 
 .polaroid {
   margin: 0;
-  padding: 0.4rem 0.4rem 0.55rem;
+  padding: 0.36rem 0.36rem 0.5rem;
   border-radius: 12px;
   background: #fff9eb;
   color: #0f172a;
@@ -506,40 +530,56 @@ dialog.letter-dialog::backdrop {
 
 .polaroid img {
   width: 100%;
-  aspect-ratio: 4 / 4.4;
+  aspect-ratio: 4 / 4.2;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center 20%;
   border-radius: 8px;
   display: block;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.35rem;
+}
+
+.polaroid img.img-dream {
+  object-position: 50% 14%;
+}
+
+.polaroid img.img-medal {
+  object-position: 80% 18%;
+}
+
+.polaroid img.img-bullseye {
+  object-position: 78% 18%;
+}
+
+.polaroid img.img-sunset {
+  object-position: 68% 36%;
 }
 
 .polaroid figcaption {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 800;
 }
 
 .letter-body p {
-  margin: 0 0 0.9rem;
-  font-size: clamp(0.94rem, 0.88rem + 0.25vw, 1.04rem);
-  line-height: 1.65;
+  margin: 0 0 0.85rem;
+  font-size: clamp(0.92rem, 0.86rem + 0.25vw, 1.04rem);
+  line-height: 1.62;
   color: #e6eefc;
 }
 
 .letter-closing-quote {
-  margin: 1.15rem 0 0.6rem;
-  padding: 0.9rem 1.15rem;
+  margin: 1.05rem 0 0.55rem;
+  padding: 0.85rem 1.05rem;
   border-left: 4px solid var(--gold-400);
   border-radius: 0 14px 14px 0;
   background: rgb(250 204 21 / 0.1);
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1rem, 0.92rem + 0.4vw, 1.18rem);
+  font-size: clamp(0.96rem, 0.9rem + 0.35vw, 1.15rem);
   color: #fef08a;
 }
 
 .letter-signature {
-  margin: 0 0 1.4rem;
+  margin: 0 0 1.25rem;
   text-align: right;
   font-weight: 700;
   color: var(--gold-400);
@@ -550,10 +590,33 @@ dialog.letter-dialog::backdrop {
   justify-content: center;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 640px) {
+  .hud-top {
+    left: 0.65rem;
+    right: 0.65rem;
+  }
+
+  .cinema-footer {
+    padding: 1.8rem 0.85rem max(0.85rem, env(safe-area-inset-bottom));
+  }
+
+  .btn {
+    min-height: 44px;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.86rem;
+  }
+
+  .btn-fire {
+    min-width: min(240px, 86dvw);
+  }
+
   .photo-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 340px;
-    margin-inline: auto;
+    gap: 0.55rem;
+  }
+
+  .letter-actions .btn {
+    width: 100%;
+    min-height: 48px;
   }
 }

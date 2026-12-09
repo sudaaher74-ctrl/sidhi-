@@ -189,7 +189,10 @@ letterDialog.addEventListener('close', () => {
 
 function openGoodLuckLetter() {
   soundEngine.playVictoryFanfare();
-  if (!letterDialog.open) letterDialog.showModal();
+  if (!letterDialog.open) {
+    letterDialog.showModal();
+    letterDialog.scrollTop = 0;
+  }
 }
 
 let toastTimer = null;

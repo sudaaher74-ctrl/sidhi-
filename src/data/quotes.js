@@ -169,12 +169,12 @@ export const JOURNEY_CONFIG = {
 
   finaleLetter: {
     badge: 'GOLD MEDAL WISHES • OLD PANVEL TO ASSAM NATIONALS',
-    heading: 'You Are a Champion, Siddhi!',
+    heading: 'You Are Unstoppable, Siddhi!',
     paragraphs: [
-      'From golden-hour practice sessions and quiet evening Ola scooty rides back home to Old Panvel, to late nights staring at your Olympic Gold dream while your mind races with a thousand thoughts — every single moment of your hard work has built the fearless archer standing in Assam today.',
-      'Whenever overthinking tries to creep in at the shooting line, remember Maa’s warm blessing, remember those tight purple-fletched groupings you punch straight into the yellow, and repeat the truth: “I am a Champion.”',
-      'Breathe deep, trust your form, enjoy every single arrow, and smile that proud State-Gold smile. From Old Panvel through Kolkata to Assam—and one day straight to the Olympic podium—everyone is cheering endlessly for you!',
+      'You have given so much of your heart and time to this sport. Once upon a time, mornings started at 10 or 11—until archery walked into your life and unlocked your true potential.',
+      'The moment you started working hard for your bow, your entire life transformed. Waking up at 5:00 AM and stepping onto the practice ground by 6:00 AM sharp—that kind of discipline and complete dedication is rare, and it has shaped the champion you are today.',
+      'With the passion and hours you have poured into every arrow, you have no real competitor. When your moment arrives on the National line in Assam—and one day on the Olympic stage—no one will be able to reach you. You belong right at the top!',
     ],
-    closingQuote: '“Quiet the doubts, trust the release — bring the National Gold home, Siddhi!”',
+    closingQuote: '“5 AM mornings, 6 AM ground, fearless heart — when your time comes, no one can catch you, Siddhi!”',
   },
 };
