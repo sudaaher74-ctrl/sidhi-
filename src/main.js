@@ -24,12 +24,16 @@ mount.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2('#f7b983', 0.0085);
 
-const camera = new THREE.PerspectiveCamera(
-  46,
-  mount.clientWidth / Math.max(1, mount.clientHeight),
-  0.1,
-  300
-);
+function updateResponsiveFov(w, h) {
+  const aspect = w / Math.max(1, h);
+  camera.aspect = aspect;
+  // Widen vertical FOV gently on portrait phones so horizontal scenes & characters never crop
+  camera.fov = aspect < 1 ? THREE.MathUtils.clamp(46 + (1 - aspect) * 28, 46, 62) : 46;
+  camera.updateProjectionMatrix();
+}
+
+const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 300);
+updateResponsiveFov(mount.clientWidth, mount.clientHeight);
 camera.position.set(-4.2, 4.1, -11.4);
 
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -341,14 +345,26 @@ chapters.forEach((ch, idx) => {
 });
 
 // --- CHAPTER TRANSITIONS ---
+function getResponsivePreset(preset) {
+  if (camera.aspect >= 1) return preset;
+  // Pull camera back proportionally on portrait screens so characters, ticket & train fit 100%
+  const distScale = THREE.MathUtils.clamp(1 / Math.pow(Math.max(0.45, camera.aspect), 0.78), 1, 1.85);
+  const offset = preset.position.clone().sub(preset.target).multiplyScalar(distScale);
+  return {
+    position: preset.target.clone().add(offset),
+    target: preset.target.clone(),
+  };
+}
+
 function focusCameraToChapter(preset, smooth = true) {
-  cameraGoalPos.copy(preset.position);
-  cameraGoalTarget.copy(preset.target);
+  const resp = getResponsivePreset(preset);
+  cameraGoalPos.copy(resp.position);
+  cameraGoalTarget.copy(resp.target);
   if (smooth) {
     cameraLerpActive = true;
   } else {
-    camera.position.copy(preset.position);
-    controls.target.copy(preset.target);
+    camera.position.copy(resp.position);
+    controls.target.copy(resp.target);
     cameraLerpActive = false;
   }
 }
@@ -650,9 +666,11 @@ renderer.domElement.addEventListener('pointerup', (e) => {
 window.addEventListener('resize', () => {
   const w = mount.clientWidth;
   const h = Math.max(1, mount.clientHeight);
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
+  updateResponsiveFov(w, h);
   renderer.setSize(w, h);
+  if (!userOrbiting && chapters[activeIndex]) {
+    focusCameraToChapter(chapters[activeIndex].cameraPreset, true);
+  }
 });
 
 // --- MAIN 60FPS ANIMATION LOOP ---
@@ -697,11 +715,11 @@ function animate() {
     !userOrbiting;
 
   if (isFollowingVehicle) {
-    const goal = curr.cameraPreset;
+    const goal = getResponsivePreset(curr.cameraPreset);
     camera.position.lerp(goal.position, Math.min(1, dt * 3.8));
     controls.target.lerp(goal.target, Math.min(1, dt * 4.8));
   } else if (activeIndex === 5 && ch6.mode === 'shoot') {
-    const goal = ch6.cameraPreset;
+    const goal = getResponsivePreset(ch6.cameraPreset);
     camera.position.lerp(goal.position, Math.min(1, dt * 6.5));
     controls.target.lerp(goal.target, Math.min(1, dt * 7.5));
   } else if (cameraLerpActive) {
