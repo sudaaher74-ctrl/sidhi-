@@ -223,17 +223,17 @@ export function createOlaElectricScooty(bodyColor = 0x16a39a) {
     steerGroup.add(mirror);
   });
 
-  // Tiny "OLA" electric green badge plate on front apron
+  // Tiny "GOLD" badge plate on front apron
   const badgeCanvas = document.createElement('canvas');
   badgeCanvas.width = 128;
   badgeCanvas.height = 64;
   const ctx = badgeCanvas.getContext('2d');
   ctx.fillStyle = '#0f172a';
   ctx.fillRect(0, 0, 128, 64);
-  ctx.fillStyle = '#34d399';
-  ctx.font = '900 32px "Outfit", sans-serif';
+  ctx.fillStyle = '#facc15';
+  ctx.font = '900 30px "Outfit", sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('OLA', 64, 42);
+  ctx.fillText('10X', 64, 42);
   const badgeTex = new THREE.CanvasTexture(badgeCanvas);
   badgeTex.colorSpace = THREE.SRGBColorSpace;
   const plate = new THREE.Mesh(

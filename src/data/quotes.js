@@ -7,10 +7,10 @@ export const JOURNEY_CONFIG = {
   athleteName: 'Siddhi',
   jerseyBackText: 'SIDDHI',
   jerseyNumber: '10',
-  homeTown: 'Old Panvel',
+  homeTown: 'Mumbai',
   eventTitle: 'National Archery Championship',
   eventLocation: 'Assam',
-  routeShort: 'OLD PANVEL → MUMBAI → KOLKATA → ASSAM',
+  routeShort: 'MUMBAI → KOLKATA → ASSAM',
   senderSignature: '— Always cheering the loudest for you',
 
   photos: {
@@ -33,7 +33,7 @@ export const JOURNEY_CONFIG = {
     coach: 'A1 • CHAMPION',
     departTime: '05:30 AM',
     winningQuote:
-      'From Old Panvel mornings & State Gold to Assam Nationals — every arrow drawn in silence now flies for Gold. You’ve got this, Siddhi!',
+      'From early Mumbai mornings & State Gold to Assam Nationals — every arrow drawn in silence now flies for Gold. You’ve got this, Siddhi!',
     backNote:
       'Breathe deep. Trust your anchor. Clean release. Maa’s blessings & Olympic dreams ride with you to Assam!',
   },
@@ -48,7 +48,7 @@ export const JOURNEY_CONFIG = {
     'I AM A CHAMPION!',
     'Trust the hours. Breathe. Release.',
     'One arrow at a time — Straight to GOLD!',
-    'Old Panvel → Assam → Olympic Gold!',
+    'Mumbai → Assam → Olympic Gold!',
   ],
 
   chapters: [
@@ -61,25 +61,25 @@ export const JOURNEY_CONFIG = {
       quote:
         'Champions are forged under golden skies—tight groupings in the yellow, one calm breath at a time.',
       subtext:
-        'Move Siddhi across the sunlit nature field, take practice shots with her white compound bow, then hop on her Ola Electric scooty home.',
+        'Move Siddhi across the sunlit nature field, take practice shots with her white compound bow, then ride her scooty home.',
     },
     {
       id: 'scooty-home',
       index: 1,
-      shortLabel: 'Ola Ride Home',
-      title: 'Riding Home to Old Panvel',
-      location: 'Old Panvel • Scenic Nature Road',
+      shortLabel: 'Ride Home',
+      title: 'Riding Home Through Nature',
+      location: 'Mumbai • Scenic Nature Road',
       quote:
-        'Cool evening breeze through the green Panvel hills—tires humming quietly on the Ola Electric after another hard day’s practice.',
+        'Cool evening breeze through the green hills—riding quietly home after another hard day’s practice.',
       subtext:
-        'Enjoy the nature ride home to Old Panvel with her bow case on the scooty, or tap to glide right to her front door.',
+        'Enjoy the nature ride home with her bow case on the scooty, or tap to glide right to her front door.',
     },
     {
       id: 'home-night',
       index: 2,
       shortLabel: 'Home & Dream',
-      title: 'Old Panvel Home • Dinner & Olympic Dream',
-      location: 'Old Panvel • Cozy Home',
+      title: 'Home • Dinner & Olympic Dream',
+      location: 'Mumbai • Cozy Home',
       quote:
         'Warm homemade food, a restless overthinking mind—until she looks up at her Olympic Gold dream on the wall and remembers who she is.',
       subtext:
@@ -90,9 +90,9 @@ export const JOURNEY_CONFIG = {
       index: 3,
       shortLabel: '5 AM & Maa',
       title: '5 AM Pack, Ticket, Maa’s Blessing & Station Ride',
-      location: 'Old Panvel → Mumbai Station',
+      location: 'Home → Mumbai Station',
       quote:
-        '“I am a Champion!” Pack the clothes and white bow, hold the winning ticket, take Maa’s Aashirwad, and ride the Ola scooty to the station.',
+        '“I am a Champion!” Pack the clothes and white bow, hold the winning ticket, take Maa’s Aashirwad, and ride her scooty to the station.',
       subtext:
         'Pack her suitcase & bow kit, flip her 3D winning ticket, take Mom’s blessing with dahi-shakkar, and ride through fresh morning nature to the train!',
     },
@@ -128,7 +128,7 @@ export const JOURNEY_CONFIG = {
       timeLabel: 'Day 1 • Golden Morning',
       headline: 'All Aboard from Mumbai!',
       quote:
-        'Carrying Maa’s blessing, Old Panvel pride, and State Gold determination onto the express.',
+        'Carrying Maa’s blessing, home pride, and State Gold determination onto the express.',
       signboardTitle: 'MUMBAI CSMT',
       signboardQuote: 'I AM A CHAMPION!',
     },
@@ -168,7 +168,7 @@ export const JOURNEY_CONFIG = {
   ],
 
   finaleLetter: {
-    badge: 'GOLD MEDAL WISHES • OLD PANVEL TO ASSAM NATIONALS',
+    badge: 'GOLD MEDAL WISHES • MUMBAI TO ASSAM NATIONALS',
     heading: 'You Are Unstoppable, Siddhi!',
     paragraphs: [
       'You have given so much of your heart and time to this sport. Once upon a time, mornings started at 10 or 11—until archery walked into your life and unlocked your true potential.',

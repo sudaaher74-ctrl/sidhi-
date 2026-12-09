@@ -326,7 +326,7 @@ export function createOldPanvelHomeChapter(callbacks = {}) {
   group.add(clockBody);
 
   const clockScreenMat = new THREE.MeshBasicMaterial({
-    map: createClockScreenTexture('09:45 PM', 'OLD PANVEL HOME'),
+    map: createClockScreenTexture('09:45 PM', 'HOME SWEET HOME'),
   });
   const clockScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 0.19), clockScreenMat);
   clockScreen.position.set(-2.52, 1.1, -2.815);

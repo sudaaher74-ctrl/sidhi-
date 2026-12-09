@@ -237,7 +237,7 @@ const ch1 = createPracticeGroundChapter({
 const ch2 = createScootyHomeChapter({
   onArrivedHome: () => {
     chapterReady = true;
-    setSubtitle('Home sweet home — Old Panvel 🌿');
+    setSubtitle('Home sweet home 🌿');
     renderControls();
   },
 });
@@ -248,7 +248,7 @@ const ch3 = createOldPanvelHomeChapter({
     if (activeIndex !== 2) return;
     focusCameraToChapter(ch3.cameraPreset, true);
     if (beat === 'dinner') {
-      setSubtitle('Warm homemade food after evening practice in Old Panvel...');
+      setSubtitle('Warm homemade food after evening practice...');
     } else if (beat === 'try-sleep') {
       setSubtitle('Trying to sleep... but late-night overthinking fills her mind.');
     } else if (beat === 'dream-frame') {
@@ -277,7 +277,7 @@ const ch4 = createMorningBlessingChapter({
     } else if (beat === 'blessing') {
       setSubtitle('Maa ka Aashirwad & dahi-shakkar — “Go win Gold, Siddhi beta!” 💛');
     } else if (beat === 'station-ride') {
-      setSubtitle('Fresh morning Ola Electric ride through Old Panvel to the station 🛵');
+      setSubtitle('Fresh morning scooty ride through nature to the station 🛵');
     }
   },
   onArrivedStation: () => {
@@ -391,8 +391,8 @@ function goToChapter(index) {
   // Clean one-line initial subtitle
   const initialSubs = [
     'Golden-hour practice — steady breath, purple arrows in the Gold.',
-    'Riding her Ola Electric scooty home through the lush Old Panvel hills 🛵',
-    'Warm homemade food after evening practice in Old Panvel...',
+    'Riding her scooty home through the lush green hills 🛵',
+    'Warm homemade food after evening practice...',
     '05:00 AM — Packing clothes & white bow: “I am a Champion!”',
     'All aboard from Mumbai — crossing India to Assam Nationals 🚂',
     'Assam National Archery Stadium — Quiet mind, aim for Gold!',
@@ -431,7 +431,7 @@ function renderControls() {
   if (activeIndex === 0) {
     controlsDock.innerHTML = `
       <button type="button" class="btn btn-soft" data-act="practice-shot">🏹 Shoot</button>
-      <button type="button" class="btn btn-gold btn-pulse" data-act="next">🛵 Go Home (Ola Electric) →</button>
+      <button type="button" class="btn btn-gold btn-pulse" data-act="next">🛵 Go Home →</button>
     `;
   } else if (activeIndex === 1) {
     controlsDock.innerHTML = `

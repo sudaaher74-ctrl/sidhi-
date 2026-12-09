@@ -173,7 +173,7 @@ export function createScootyHomeChapter(callbacks = {}) {
 
   // Iconic Green Old Panvel Road Signboard + Quote Signboard!
   const panvelSign = createQuoteSignboard(
-    'OLD PANVEL • 1 KM',
+    'HOME • 1 KM',
     'HOME SWEET HOME 🌿',
     0.92,
     '#4ade80'
@@ -234,8 +234,8 @@ export function createScootyHomeChapter(callbacks = {}) {
   door.position.set(0, 1.1, 3.1);
   house.add(door);
 
-  // "OLD PANVEL" cute home nameplate
-  const nameTex = createSignboardTexture('SIDDHI’S HOME', 'OLD PANVEL 🌿', '#facc15', '#14532d');
+  // Cute home nameplate
+  const nameTex = createSignboardTexture('SIDDHI’S HOME', 'HOME SWEET HOME 🌿', '#facc15', '#14532d');
   const namePlate = new THREE.Mesh(
     new THREE.PlaneGeometry(2.6, 0.95),
     new THREE.MeshBasicMaterial({ map: nameTex })
